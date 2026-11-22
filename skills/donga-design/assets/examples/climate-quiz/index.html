@@ -9,33 +9,45 @@
 <style>
 /* © 2026 김용현 */
 /*
-  동아 디자인 토큰 (당토 디자인 규격 + 동아출판 CI 색 고정)
+  동아 디자인 토큰 (당토 디자인 규격 + 동아출판 CI에서 뽑은 색)
   사용법
     1. 이 파일 내용을 index.html의 <style> 안에 그대로 붙인다. (CSS 파일을 따로 두지 않는다)
     2. 화면 전체를 <div class="dc-content">로 감싼다. 모든 규칙은 이 래퍼 안에서만 동작한다.
        태그 선택자, :root, *, !important를 쓰지 않는다. 새 규칙도 ".dc-content .클래스" 형태로만 쓴다.
-    3. 색은 고정이다. 아래 "CI 색" 블록을 바꾸지 않는다. 다른 색이 필요하면 역할 색(--accent 등)을 쓴다.
+    3. 색은 정해져 있다. 아래 "CI 색"과 "콘텐츠 색 조합" 블록을 바꾸지 않는다. 다른 색이 필요하면 역할 색(--accent, --group-1 등)을 쓴다.
     4. 다이얼: 래퍼나 그 안의 영역에 data-density="compact"(촘촘), data-personality="brand"(브랜드).
+       콘텐츠 색 조합: 래퍼에만 data-palette="teal"(A 보색, 기본) | "navy"(B 삼각) | "wine"(C 와인).
+       칠판 모드: 래퍼에 data-board="on". 전자칠판에서 교사가 버튼으로 켜고 끈다 (references/board.md).
     5. 다크 모드: 시스템 설정을 따르고, 래퍼나 그 안의 영역에 data-theme="light|dark"로 강제할 수 있다.
   글꼴: 외부 CDN을 쓰지 않는다. assets/fonts/ 의 Pretendard를 아래 @font-face로 불러온다.
+        칠판 모드 서체 KoddiUD 온고딕은 라이선스 확인 뒤 파일을 넣고 아래 주석을 푼다 (references/fonts.md 4번).
 */
 
 @font-face { font-family: "Pretendard"; font-weight: 400; font-display: swap; src: url("../../fonts/Pretendard-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Pretendard"; font-weight: 500; font-display: swap; src: url("../../fonts/Pretendard-Medium.woff2") format("woff2"); }
 @font-face { font-family: "Pretendard"; font-weight: 600; font-display: swap; src: url("../../fonts/Pretendard-SemiBold.woff2") format("woff2"); }
 @font-face { font-family: "Pretendard"; font-weight: 700; font-display: swap; src: url("../../fonts/Pretendard-Bold.woff2") format("woff2"); }
+/* @font-face { font-family: "KoddiUD OnGothic"; font-weight: 400; font-display: swap; src: url("../../fonts/KoddiUDOnGothic-Regular.woff2") format("woff2"); } */
+/* @font-face { font-family: "KoddiUD OnGothic"; font-weight: 700; font-display: swap; src: url("../../fonts/KoddiUDOnGothic-Bold.woff2") format("woff2"); } */
 
 .dc-content {
   /* ===== CI 색 (고정, 바꾸지 않는다) ===== */
   --donga-red: #ec1940;          /* CI 빨강. 로고와 브랜드 그래픽에만 */
   --donga-ink: #333333;          /* CI 먹. 로고 ㄷ과 글자표 */
 
-  /* ===== 테마색 (CI에서 만든 값, 고정) ===== */
-  --accent-light: #d4153a;       /* 주색, 라이트: CI 빨강을 OKLCH 밝기만 내림. 흰 글자 대비 5.3 */
+  /* ===== 콘텐츠 색 조합 (CI 빨강의 색상 20.5에서 뽑은 3안, references/brand.md 2번) =====
+     CI 빨강은 로고에만 남기고, 콘텐츠 안 버튼과 그래프에는 쓰지 않는다.
+     기본은 A 보색(청록). 래퍼에 data-palette="navy" | "wine"을 주면 B, C로 바뀐다.
+     두 무리(남녀 등)를 견주는 색은 --group-1, --group-2만 쓴다. 빨강과 검정, 파랑과 분홍 금지. */
+  --accent-light: #057176;       /* 주색, 라이트: CI 반대색 청록. 흰 글자 대비 5.8 */
   --on-accent-light: #ffffff;
-  --accent-dark: #ff5a72;        /* 주색, 다크: 밝게 올림. 위 글자 대비 6.2 */
-  --on-accent-dark: #2a0610;
-  --second-base: #333333;        /* 보조색 = CI 먹: 머리 띠, 로고, 차트 둘째 계열. 버튼에 쓰지 않음 */
+  --accent-dark: #72c8cd;        /* 주색, 다크. 위 글자 대비 9.3 */
+  --on-accent-dark: #001b1c;
+  --group-1-light: #088187; --group-2-light: #be7a05;   /* 두 무리: 청록, 호박 */
+  --group-1-dark:  #68c9cf; --group-2-dark:  #eea74a;
+  --data-1-light: #057176; --data-2-light: #be7a05; --data-3-light: #333333; --data-4-light: #868f9c;
+  --data-1-dark:  #72c8cd; --data-2-dark:  #eea74a; --data-3-dark:  #d0d5dd; --data-4-dark:  #6b7380;
+  --second-base: #333333;        /* 보조색 = CI 먹: 머리 띠, 로고, 차트 셋째 계열. 버튼에 쓰지 않음 */
 
   /* ===== 회색 10단계 (남색 기운) ===== */
   --gray-50: #f8f9fb;
@@ -64,14 +76,15 @@
   --focus: #2a64d4;
   --logo-ink: var(--donga-ink);
 
-  /* 위험색은 주색(빨강)과 헷갈리지 않게 주황 쪽으로 옮긴 빨강. 늘 아이콘과 문구를 함께 쓴다 */
+  /* 위험색은 CI 빨강, 와인 주색과 헷갈리지 않게 주황 쪽으로 옮긴 빨강. 늘 아이콘과 문구를 함께 쓴다 */
   --positive: #0b7a52;  --positive-weak: #e6f5ee;
   --warning:  #8a5a00;  --warning-weak:  #fdf3dc;
   --critical: #b42318;  --critical-weak: #fdeeea;
   --info:     #2a64d4;  --info-weak:     #eaf1fd;
 
-  /* 자료 색: 지도, 차트, 범례 계열. 빨강 주색, 상태색과 따로. 버튼에 쓰지 않음 */
-  --data-1: #2563c9; --data-2: #b4530a; --data-3: #0f7f86; --data-4: #6b7380;
+  /* 자료 색: 지도, 차트, 범례 계열. 상태색과 따로. 버튼에 쓰지 않음. 값은 위 색 조합에서 온다 */
+  --data-1: var(--data-1-light); --data-2: var(--data-2-light); --data-3: var(--data-3-light); --data-4: var(--data-4-light);
+  --group-1: var(--group-1-light); --group-2: var(--group-2-light);
 
   --accent: var(--accent-light);
   --on-accent: var(--on-accent-light);
@@ -102,6 +115,10 @@
   --touch: 2.75rem;         /* 44, 교실 화면은 --touch-class */
   --touch-class: 3rem;      /* 48 */
   --page-x: 1.25rem;
+  --header-h: 3.5rem;       /* 머리 막대 56 (references/navigation.md) */
+  --tabbar-h: 3.5rem;       /* 아래 탭 막대 56, 안전 영역은 따로 더함 */
+  --rail-w: 5rem;           /* 태블릿 가로 왼쪽 메뉴 막대 80 */
+  --chart-line: 2px;        /* 그래프 선, 막대 테두리 (칠판 모드 3px) */
 
   /* ===== 간격 (4px 단위) ===== */
   --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem;
@@ -158,7 +175,8 @@
     --accent: var(--accent-dark);
     --on-accent: var(--on-accent-dark);
     --second: #e8e8e8;
-    --data-1: #7aa5ff; --data-2: #ffa45c; --data-3: #4fc9cf; --data-4: #9aa3b0;
+    --data-1: var(--data-1-dark); --data-2: var(--data-2-dark); --data-3: var(--data-3-dark); --data-4: var(--data-4-dark);
+    --group-1: var(--group-1-dark); --group-2: var(--group-2-dark);
     --shadow-1: none; --shadow-2: none; --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
   }
@@ -185,7 +203,8 @@
   --accent: var(--accent-dark);
   --on-accent: var(--on-accent-dark);
   --second: #e8e8e8;
-  --data-1: #7aa5ff; --data-2: #ffa45c; --data-3: #4fc9cf; --data-4: #9aa3b0;
+  --data-1: var(--data-1-dark); --data-2: var(--data-2-dark); --data-3: var(--data-3-dark); --data-4: var(--data-4-dark);
+  --group-1: var(--group-1-dark); --group-2: var(--group-2-dark);
   --shadow-1: none; --shadow-2: none; --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
 }
@@ -199,7 +218,8 @@
   --positive: #0b7a52; --positive-weak: #e6f5ee; --warning: #8a5a00; --warning-weak: #fdf3dc;
   --critical: #b42318; --critical-weak: #fdeeea; --info: #2a64d4; --info-weak: #eaf1fd;
   --accent: var(--accent-light); --on-accent: var(--on-accent-light); --second: var(--second-base);
-  --data-1: #2563c9; --data-2: #b4530a; --data-3: #0f7f86; --data-4: #6b7380;
+  --data-1: var(--data-1-light); --data-2: var(--data-2-light); --data-3: var(--data-3-light); --data-4: var(--data-4-light);
+  --group-1: var(--group-1-light); --group-2: var(--group-2-light);
   color-scheme: light;
 }
 
@@ -239,6 +259,49 @@
 /* ===== 다이얼: 브랜드 ===== */
 .dc-content[data-personality="brand"], .dc-content [data-personality="brand"] {
   --r-badge: 0; --r-control: 0; --r-card: 0; --r-sheet: 0;  /* CI의 각진 ㄷ을 따라 모서리 0 */
+}
+
+/* ===== 다이얼: 콘텐츠 색 조합 (래퍼에만. 한 프로그램에 한 조합) =====
+   흰 글자 대비: A 5.8, B 6.7, C 8.5. 두 무리 색은 적록 색약 두 유형에서도 구별되게 맞췄다. */
+.dc-content[data-palette="navy"] {        /* B 삼각: 남색 주색, 두 무리 초록과 파랑 */
+  --accent-light: #1b57bb; --accent-dark: #8eb8fe; --on-accent-dark: #0b1628;
+  --group-1-light: #388628; --group-2-light: #275ebd;
+  --group-1-dark:  #84cd76; --group-2-dark:  #8fb8fe;
+  --data-1-light: #1b57bb; --data-2-light: #388628;
+  --data-1-dark:  #8eb8fe; --data-2-dark:  #84cd76;
+}
+.dc-content[data-palette="wine"] {        /* C 와인: 와인은 버튼에만, 그래프는 먹빛 남색과 겨자 */
+  --accent-light: #93202d; --accent-dark: #ff9595; --on-accent-dark: #250e0e;
+  --group-1-light: #3e6084; --group-2-light: #b58202;
+  --group-1-dark:  #96bbe4; --group-2-dark:  #e3ae48;
+  --data-1-light: #3e6084; --data-2-light: #b58202;
+  --data-1-dark:  #96bbe4; --data-2-dark:  #e3ae48;
+}
+
+/* ===== 칠판 모드 (references/board.md) =====
+   교실 전자칠판(65~86인치, 1920 x 1080)에서 맨 뒷자리(약 8m)까지 읽히게 한다.
+   글자 크기를 화면 높이(vh)에 맞추므로 칠판 크기와 화면 배율이 달라도 비율이 같다.
+   1080 높이 기준: 질문 46, 본문 34, 그래프 숫자 30, 가장 작은 글자 28px. 본문 굵기는 한 단계 올린다.
+   서체는 KoddiUD 온고딕을 먼저 찾고, 없으면 Pretendard로 대신한다 (references/fonts.md 4번). */
+.dc-content[data-board="on"] {
+  --font: "KoddiUD OnGothic", "KoddiUD 온고딕", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: var(--font);
+  --fs-caption: max(1.25rem, 2.6vh);     /* 28: 가장 작은 글자 */
+  --fs-small: max(1.25rem, 2.78vh);      /* 30: 그래프 숫자, 축 */
+  --fs-body: max(1.375rem, 3.15vh);      /* 34: 본문, 선택 버튼 */
+  --fs-body-lg: max(1.375rem, 3.15vh);   /* 34 */
+  --fs-title-s: max(1.5rem, 3.7vh);      /* 40 */
+  --fs-title: max(1.75rem, 4.26vh);      /* 46: 질문, 정답 */
+  --fs-title-l: max(2rem, 5.2vh);        /* 56 */
+  --lh-body: 1.45;
+  --fw-regular: 500;
+  --fw-medium: 600;
+  --chart-line: 3px;
+  --row-h: max(3.5rem, 8vh);
+  --btn-h: max(3.25rem, 8.5vh);
+  --btn-h-s: max(2.75rem, 7vh);
+  --header-h: max(3.5rem, 10.4vh);       /* 112 */
+  --page-x: max(2rem, 3vw);
 }
 
 /* ===== 래퍼 기본 ===== */
@@ -290,6 +353,132 @@
   .dc-content { --page-x: 2rem; }
 }
 
+/* =====================================================================
+   브라우저 기본 부품 (당토 디자인 v1.4.0과 같은 내용, 두클래스 규칙에 맞춘 판)
+   스크롤바, 선택 상자와 펼친 목록, 체크와 라디오, 슬라이더, 입력 칸, 자동 완성 바탕,
+   글자 선택 색, 대화상자 뒤 막까지 테마를 따르게 한다.
+   두클래스는 태그 선택자를 쓰지 않으므로 아래 클래스를 붙여 쓴다.
+     <select class="dc-select">, <input class="dc-input">, <textarea class="dc-input dc-textarea">,
+     스크롤되는 패널 class="dc-scroll", <dialog class="dc-dialog">, <input type="file" class="dc-file">
+   체크, 라디오, 슬라이더, 진행 막대의 색은 .dc-content에서 물려받으므로 클래스가 필요 없다.
+   <head>에는 <meta name="color-scheme" content="light dark">를 넣는다(화면 스크롤바와 첫 화면).
+   ===================================================================== */
+.dc-content, .dc-content [data-theme] {
+  --scroll-thumb: color-mix(in oklch, var(--text-strong) 22%, transparent);
+  --scroll-thumb-hover: color-mix(in oklch, var(--text-strong) 38%, transparent);
+  --field-bg: var(--surface);
+  --field-line: var(--line-strong);
+  --menu-bg: var(--surface-raised);
+}
+
+/* 1. 물려받는 값: 스크롤바 색, 체크와 라디오 색, 입력 커서 색 */
+.dc-content, .dc-content [data-theme] {
+  scrollbar-color: var(--scroll-thumb) transparent;
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+}
+.dc-content, .dc-content * { scrollbar-width: thin; }
+.dc-content ::-webkit-scrollbar { width: 10px; height: 10px; }
+.dc-content ::-webkit-scrollbar-track { background: transparent; }
+.dc-content ::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.dc-content ::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); background-clip: content-box; }
+.dc-content ::-webkit-scrollbar-corner { background: transparent; }
+.dc-content .dc-scroll { overflow: auto; scrollbar-gutter: stable; overscroll-behavior: contain; }
+.dc-content ::selection { background: color-mix(in oklch, var(--accent) 24%, transparent); color: inherit; }
+
+/* 2. 입력 칸과 선택 상자 */
+.dc-content .dc-input, .dc-content .dc-select {
+  font: inherit;
+  font-size: max(1rem, var(--fs-body));   /* 16px 아래면 아이폰이 화면을 확대한다 */
+  color: var(--text-strong);
+  background-color: var(--field-bg);
+  border: 1px solid var(--field-line);
+  border-radius: var(--r-control);
+  min-height: var(--touch);
+  padding: 0 var(--sp-3);
+  color-scheme: inherit;
+}
+.dc-content .dc-input.dc-textarea, .dc-content .dc-input[rows] { padding: var(--sp-3); min-height: 6rem; }
+.dc-content .dc-input::placeholder { color: var(--text-muted); opacity: 1; }
+.dc-content .dc-input:focus-visible, .dc-content .dc-select:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent;
+}
+.dc-content .dc-input:disabled, .dc-content .dc-select:disabled { color: var(--text-disabled); background-color: var(--fill-subtle); }
+.dc-content .dc-input:-webkit-autofill, .dc-content .dc-input:-webkit-autofill:hover, .dc-content .dc-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-strong);
+  box-shadow: 0 0 0 1000px var(--field-bg) inset;
+  transition: background-color 9999s;
+}
+.dc-content .dc-input[type="number"] { font-variant-numeric: tabular-nums; }
+
+/* 선택 상자 화살표: 기본 화살표를 지우고 CSS로 그린 꺾쇠로 (그림 주소를 쓰지 않아 검사기에 걸리지 않는다) */
+.dc-content .dc-select {
+  appearance: none;
+  padding-right: calc(var(--sp-3) + 24px);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--icon-muted) 50%),
+    linear-gradient(135deg, var(--icon-muted) 50%, transparent 50%);
+  background-repeat: no-repeat;
+  background-position: calc(100% - 21px) 52%, calc(100% - 16px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  cursor: pointer;
+}
+.dc-content .dc-select[multiple] { background-image: none; padding-right: var(--sp-3); }
+/* 펼친 목록의 항목 색 (윈도우의 Chrome, Edge, Firefox는 이 색을 따른다) */
+.dc-content .dc-select > * { background-color: var(--menu-bg); color: var(--text-strong); }
+
+/* 펼친 목록 전체를 꾸밀 수 있는 브라우저(Chrome 135 이상)에서는 목록 모양까지 맞춘다 */
+@supports (appearance: base-select) {
+  .dc-content .dc-select:not([multiple]) {
+    appearance: base-select;
+    background-image: none;
+    padding-right: var(--sp-3);
+    display: inline-flex; align-items: center; gap: var(--sp-2);
+  }
+  .dc-content .dc-select:not([multiple])::picker-icon {
+    content: ""; width: 7px; height: 7px; margin: -4px 4px 0 auto;
+    border-right: 2px solid var(--icon-muted); border-bottom: 2px solid var(--icon-muted);
+    transform: rotate(45deg);
+    transition: rotate var(--dur-fast) var(--ease);
+  }
+  .dc-content .dc-select:not([multiple]):open::picker-icon { rotate: 180deg; margin-top: 4px; }
+  .dc-content .dc-select::picker(select) {
+    appearance: base-select;
+    background: var(--menu-bg);
+    color: var(--text-strong);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-2);
+    padding: var(--sp-1);
+    margin-block: var(--sp-1);
+    max-height: min(320px, 60vh);
+    overflow: auto;
+  }
+  .dc-content .dc-select > * {
+    min-height: var(--touch); padding: 0 var(--sp-3); border-radius: calc(var(--r-control) - 2px);
+    display: flex; align-items: center; gap: var(--sp-2);
+    background: transparent;
+  }
+  .dc-content .dc-select > *:hover, .dc-content .dc-select > *:focus-visible { background: var(--fill-subtle); outline: none; }
+  .dc-content .dc-select > *:checked { color: var(--accent-text); font-weight: var(--fw-semibold); background: var(--accent-weak); }
+  .dc-content .dc-select > *::checkmark { content: ""; display: none; }
+}
+
+/* 3. 그 밖의 기본 부품 */
+.dc-content .dc-file::file-selector-button {
+  font: inherit; font-weight: var(--fw-semibold);
+  color: var(--text-strong); background: var(--fill-subtle);
+  border: 0; border-radius: calc(var(--r-control) - 2px);
+  padding: var(--sp-2) var(--sp-3); margin-right: var(--sp-3); cursor: pointer;
+}
+.dc-content .dc-dialog { color: var(--text-strong); background: var(--surface-raised); border: 0; border-radius: var(--r-sheet); box-shadow: var(--shadow-3); }
+.dc-content .dc-dialog::backdrop { background: rgba(16, 24, 40, .42); }
+
 
 .dc-content .dc-logo { display: block; width: 100%; max-width: 15rem; height: auto; overflow: visible; }
 .dc-content .dc-logo .dc-logo-d,
@@ -330,7 +519,14 @@
 
 /* ===== 이 화면 ===== */
 .dc-content .qz { max-width: 40rem; margin: 0 auto; padding: var(--sp-6) var(--page-x) var(--sp-16); }
-.dc-content .qz-top { display: flex; align-items: center; justify-content: flex-end; margin-bottom: var(--sp-6); }
+.dc-content .qz-top { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-2); margin-bottom: var(--sp-6); }
+/* 칠판 모드 버튼: 칠판처럼 넓은 화면에서만 보인다 (references/board.md) */
+.dc-content .board-btn {
+  display: none; align-items: center; min-height: var(--touch); padding: 0 var(--sp-4); border: 0; border-radius: var(--r-control);
+  background: var(--surface); color: var(--text-muted); font: inherit; font-size: var(--fs-small); font-weight: var(--fw-medium); cursor: pointer;
+}
+.dc-content .board-btn[aria-pressed="true"] { background: var(--accent-weak); color: var(--accent-text); font-weight: var(--fw-semibold); }
+@media (min-width: 1024px) { .dc-content .board-btn { display: inline-flex; } }
 .dc-content .seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--surface); border-radius: var(--r-control); }
 .dc-content .seg-btn {
   min-height: var(--touch); min-width: var(--touch); padding: 0 var(--sp-3); border: 0; border-radius: calc(var(--r-control) - 3px);
@@ -361,11 +557,11 @@
 .dc-content .card { background: var(--surface); border-radius: var(--r-card); padding: var(--sp-6); }
 .dc-content .q-title { font-size: var(--fs-title-s); font-weight: var(--fw-bold); margin-bottom: var(--sp-2); }
 .dc-content .q-desc { color: var(--text-muted); margin: 0 0 var(--sp-5); }
-.dc-content .chart { display: block; width: 100%; height: auto; overflow: visible; margin-bottom: var(--sp-2); }
+.dc-content .chart { display: block; width: 100%; height: auto; overflow: visible; margin-bottom: var(--sp-2); font-size: var(--fs-small); }
 .dc-content .chart .ax { stroke: var(--line-strong); }
-.dc-content .chart .lbl { fill: var(--text-muted); font-size: 13px; }
+.dc-content .chart .lbl { fill: var(--text-muted); font-size: 1em; }
 .dc-content .chart .rain { fill: var(--second); opacity: 0.3; }
-.dc-content .chart .temp { stroke: var(--accent); fill: none; stroke-width: 2.5; }
+.dc-content .chart .temp { stroke: var(--accent); fill: none; stroke-width: calc(var(--chart-line) + 0.5px); }
 .dc-content .table-alt { margin-bottom: var(--sp-4); color: var(--text-muted); font-size: var(--fs-small); }
 .dc-content .table-alt summary { cursor: pointer; min-height: var(--touch); display: flex; align-items: center; }
 .dc-content .table-alt table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
@@ -384,6 +580,11 @@
 .dc-content .opt[aria-checked="true"] .mark svg { opacity: 1; }
 .dc-content .opt:disabled { cursor: default; }
 .dc-content .opt.is-answer { border-color: var(--positive); }
+/* 채점 뒤에는 고른 표시의 주색을 걷고 맞음, 틀림 색으로 바꾼다 (청록 주색과 초록 성공색이 헷갈리지 않게) */
+.dc-content .opt.is-answer[aria-checked="true"] { background: var(--positive-weak); }
+.dc-content .opt.is-answer[aria-checked="true"] .mark { border-color: var(--positive); background: var(--positive); }
+.dc-content .opt.is-wrong { border-color: var(--critical); background: var(--critical-weak); }
+.dc-content .opt.is-wrong .mark { border-color: var(--critical); background: var(--critical); }
 
 .dc-content .fb { display: flex; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-control); }
 .dc-content .fb svg { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -417,6 +618,12 @@
   .dc-content .stage .chart { max-height: calc(100dvh - 18rem); }
   .dc-content .opts { grid-template-columns: 1fr; }
 }
+/* 칠판 모드: 넓게 쓰고 그래프를 키운다 */
+.dc-content[data-board="on"] .qz { max-width: none; }
+.dc-content[data-board="on"] .stage .chart { max-height: none; }
+.dc-content[data-board="on"] .opt .mark { width: 1.1em; height: 1.1em; border-width: 3px; }
+.dc-content[data-board="on"] .opt .mark svg { width: 0.65em; height: 0.65em; }
+.dc-content[data-board="on"] .fb svg { width: 1.1em; height: 1.1em; margin-top: 0.15em; }
 .dc-content .actions { padding-bottom: calc(var(--sp-4) + env(safe-area-inset-bottom)); }
 .dc-content [hidden] { display: none; }
 </style>
@@ -425,6 +632,7 @@
 <div class="dc-content" id="app">
   <main class="qz">
     <div class="qz-top">
+      <button type="button" class="board-btn" id="board" aria-pressed="false">칠판 모드</button>
       <div class="seg" role="group" aria-label="화면 밝기">
         <button type="button" class="seg-btn" data-mode="system" aria-pressed="true">자동</button>
         <button type="button" class="seg-btn" data-mode="light" aria-pressed="false">밝게</button>
@@ -499,6 +707,14 @@
     });
   });
 
+  /* 칠판 모드: 교사가 켜고 끈다. 저장하지 않는다. 켜고 끄면 그래프를 다시 그린다 */
+  $('board').addEventListener('click', function () {
+    var on = root.getAttribute('data-board') !== 'on';
+    if (on) root.setAttribute('data-board', 'on'); else root.removeAttribute('data-board');
+    $('board').setAttribute('aria-pressed', String(on));
+    if (!$('quiz').hidden) drawChart(QUESTIONS[idx]);
+  });
+
   var QUESTIONS = [
     { place: '가', temp: [26,26,27,27,27,27,27,27,27,27,26,26], rain: [250,240,300,280,200,150,160,190,230,260,260,270], answer: 0, why: '1년 내내 기온이 25도를 넘고 비가 많아요.' },
     { place: '나', temp: [-18,-15,-6,4,12,18,21,19,12,3,-7,-15], rain: [8,8,12,25,45,75,90,80,50,25,15,10], answer: 3, why: '겨울이 길고 영하 15도 아래로 춥고, 여름에 비가 몰려요.' },
@@ -512,15 +728,16 @@
     var svg = $('chart');
     while (svg.lastChild && svg.lastChild.nodeName !== 'desc') svg.removeChild(svg.lastChild);
     var W = Math.max(280, Math.round(svg.getBoundingClientRect().width) || 320);
-    var H = Math.round(Math.min(300, Math.max(160, W * 0.42)));
+    var fs = parseFloat(getComputedStyle(svg).fontSize) || 14;   /* 칠판 모드면 커진다 */
+    var H = Math.round(Math.min(fs * 22, Math.max(160, W * 0.42)));
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var x0 = 4, w = W - 8, top = 6, h = H - 34, bw = w / 12;
+    var x0 = 4, w = W - 8, top = 6, h = H - fs - 20, bw = w / 12;
     svg.appendChild(svgEl('line', { class: 'ax', x1: x0, y1: top + h, x2: x0 + w, y2: top + h }));
     q.rain.forEach(function (r, i) {
       var bh = r / 320 * h;
       svg.appendChild(svgEl('rect', { class: 'rain', x: x0 + i * bw + bw * 0.15, y: top + h - bh, width: bw * 0.7, height: bh, rx: 2 }));
-      var t = svgEl('text', { class: 'lbl', x: x0 + i * bw + bw / 2, y: top + h + 20, 'text-anchor': 'middle' });
-      t.textContent = bw < 36 ? String(i + 1) : (i + 1) + '월';  /* 좁으면 숫자만 */
+      var t = svgEl('text', { class: 'lbl', x: x0 + i * bw + bw / 2, y: top + h + fs + 6, 'text-anchor': 'middle' });
+      t.textContent = bw < fs * 2.6 ? String(i + 1) : (i + 1) + '월';  /* 좁으면 숫자만 */
       svg.appendChild(t);
     });
     var pts = q.temp.map(function (t, i) { return (x0 + i * bw + bw / 2) + ',' + (top + h - (t + 25) / 60 * h); }).join(' ');
@@ -582,7 +799,7 @@
       checked = true;
       var ok = picked === q.answer;
       if (ok) score++;
-      root.querySelectorAll('.opt').forEach(function (o, k) { o.disabled = true; if (k === q.answer) o.classList.add('is-answer'); });
+      root.querySelectorAll('.opt').forEach(function (o, k) { o.disabled = true; if (k === q.answer) o.classList.add('is-answer'); else if (k === picked) o.classList.add('is-wrong'); });
       var box = el('div', { class: 'fb ' + (ok ? 'fb-ok' : 'fb-no') });
       box.appendChild(icon(ok ? 'M5 12l5 5 9-10' : 'M12 8v5M12 16.5v.5M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z'));
       var p = el('p');

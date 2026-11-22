@@ -1,32 +1,44 @@
 /* © 2026 김용현 */
 /*
-  동아 디자인 토큰 (당토 디자인 규격 + 동아출판 CI 색 고정)
+  동아 디자인 토큰 (당토 디자인 규격 + 동아출판 CI에서 뽑은 색)
   사용법
     1. 이 파일 내용을 index.html의 <style> 안에 그대로 붙인다. (CSS 파일을 따로 두지 않는다)
     2. 화면 전체를 <div class="dc-content">로 감싼다. 모든 규칙은 이 래퍼 안에서만 동작한다.
        태그 선택자, :root, *, !important를 쓰지 않는다. 새 규칙도 ".dc-content .클래스" 형태로만 쓴다.
-    3. 색은 고정이다. 아래 "CI 색" 블록을 바꾸지 않는다. 다른 색이 필요하면 역할 색(--accent 등)을 쓴다.
+    3. 색은 정해져 있다. 아래 "CI 색"과 "콘텐츠 색 조합" 블록을 바꾸지 않는다. 다른 색이 필요하면 역할 색(--accent, --group-1 등)을 쓴다.
     4. 다이얼: 래퍼나 그 안의 영역에 data-density="compact"(촘촘), data-personality="brand"(브랜드).
+       콘텐츠 색 조합: 래퍼에만 data-palette="teal"(A 보색, 기본) | "navy"(B 삼각) | "wine"(C 와인).
+       칠판 모드: 래퍼에 data-board="on". 전자칠판에서 교사가 버튼으로 켜고 끈다 (references/board.md).
     5. 다크 모드: 시스템 설정을 따르고, 래퍼나 그 안의 영역에 data-theme="light|dark"로 강제할 수 있다.
   글꼴: 외부 CDN을 쓰지 않는다. assets/fonts/ 의 Pretendard를 아래 @font-face로 불러온다.
+        칠판 모드 서체 KoddiUD 온고딕은 라이선스 확인 뒤 파일을 넣고 아래 주석을 푼다 (references/fonts.md 4번).
 */
 
 @font-face { font-family: "Pretendard"; font-weight: 400; font-display: swap; src: url("./assets/fonts/Pretendard-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Pretendard"; font-weight: 500; font-display: swap; src: url("./assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
 @font-face { font-family: "Pretendard"; font-weight: 600; font-display: swap; src: url("./assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); }
 @font-face { font-family: "Pretendard"; font-weight: 700; font-display: swap; src: url("./assets/fonts/Pretendard-Bold.woff2") format("woff2"); }
+/* @font-face { font-family: "KoddiUD OnGothic"; font-weight: 400; font-display: swap; src: url("./assets/fonts/KoddiUDOnGothic-Regular.woff2") format("woff2"); } */
+/* @font-face { font-family: "KoddiUD OnGothic"; font-weight: 700; font-display: swap; src: url("./assets/fonts/KoddiUDOnGothic-Bold.woff2") format("woff2"); } */
 
 .dc-content {
   /* ===== CI 색 (고정, 바꾸지 않는다) ===== */
   --donga-red: #ec1940;          /* CI 빨강. 로고와 브랜드 그래픽에만 */
   --donga-ink: #333333;          /* CI 먹. 로고 ㄷ과 글자표 */
 
-  /* ===== 테마색 (CI에서 만든 값, 고정) ===== */
-  --accent-light: #d4153a;       /* 주색, 라이트: CI 빨강을 OKLCH 밝기만 내림. 흰 글자 대비 5.3 */
+  /* ===== 콘텐츠 색 조합 (CI 빨강의 색상 20.5에서 뽑은 3안, references/brand.md 2번) =====
+     CI 빨강은 로고에만 남기고, 콘텐츠 안 버튼과 그래프에는 쓰지 않는다.
+     기본은 A 보색(청록). 래퍼에 data-palette="navy" | "wine"을 주면 B, C로 바뀐다.
+     두 무리(남녀 등)를 견주는 색은 --group-1, --group-2만 쓴다. 빨강과 검정, 파랑과 분홍 금지. */
+  --accent-light: #057176;       /* 주색, 라이트: CI 반대색 청록. 흰 글자 대비 5.8 */
   --on-accent-light: #ffffff;
-  --accent-dark: #ff5a72;        /* 주색, 다크: 밝게 올림. 위 글자 대비 6.2 */
-  --on-accent-dark: #2a0610;
-  --second-base: #333333;        /* 보조색 = CI 먹: 머리 띠, 로고, 차트 둘째 계열. 버튼에 쓰지 않음 */
+  --accent-dark: #72c8cd;        /* 주색, 다크. 위 글자 대비 9.3 */
+  --on-accent-dark: #001b1c;
+  --group-1-light: #088187; --group-2-light: #be7a05;   /* 두 무리: 청록, 호박 */
+  --group-1-dark:  #68c9cf; --group-2-dark:  #eea74a;
+  --data-1-light: #057176; --data-2-light: #be7a05; --data-3-light: #333333; --data-4-light: #868f9c;
+  --data-1-dark:  #72c8cd; --data-2-dark:  #eea74a; --data-3-dark:  #d0d5dd; --data-4-dark:  #6b7380;
+  --second-base: #333333;        /* 보조색 = CI 먹: 머리 띠, 로고, 차트 셋째 계열. 버튼에 쓰지 않음 */
 
   /* ===== 회색 10단계 (남색 기운) ===== */
   --gray-50: #f8f9fb;
@@ -55,14 +67,15 @@
   --focus: #2a64d4;
   --logo-ink: var(--donga-ink);
 
-  /* 위험색은 주색(빨강)과 헷갈리지 않게 주황 쪽으로 옮긴 빨강. 늘 아이콘과 문구를 함께 쓴다 */
+  /* 위험색은 CI 빨강, 와인 주색과 헷갈리지 않게 주황 쪽으로 옮긴 빨강. 늘 아이콘과 문구를 함께 쓴다 */
   --positive: #0b7a52;  --positive-weak: #e6f5ee;
   --warning:  #8a5a00;  --warning-weak:  #fdf3dc;
   --critical: #b42318;  --critical-weak: #fdeeea;
   --info:     #2a64d4;  --info-weak:     #eaf1fd;
 
-  /* 자료 색: 지도, 차트, 범례 계열. 빨강 주색, 상태색과 따로. 버튼에 쓰지 않음 */
-  --data-1: #2563c9; --data-2: #b4530a; --data-3: #0f7f86; --data-4: #6b7380;
+  /* 자료 색: 지도, 차트, 범례 계열. 상태색과 따로. 버튼에 쓰지 않음. 값은 위 색 조합에서 온다 */
+  --data-1: var(--data-1-light); --data-2: var(--data-2-light); --data-3: var(--data-3-light); --data-4: var(--data-4-light);
+  --group-1: var(--group-1-light); --group-2: var(--group-2-light);
 
   --accent: var(--accent-light);
   --on-accent: var(--on-accent-light);
@@ -96,6 +109,7 @@
   --header-h: 3.5rem;       /* 머리 막대 56 (references/navigation.md) */
   --tabbar-h: 3.5rem;       /* 아래 탭 막대 56, 안전 영역은 따로 더함 */
   --rail-w: 5rem;           /* 태블릿 가로 왼쪽 메뉴 막대 80 */
+  --chart-line: 2px;        /* 그래프 선, 막대 테두리 (칠판 모드 3px) */
 
   /* ===== 간격 (4px 단위) ===== */
   --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem;
@@ -152,7 +166,8 @@
     --accent: var(--accent-dark);
     --on-accent: var(--on-accent-dark);
     --second: #e8e8e8;
-    --data-1: #7aa5ff; --data-2: #ffa45c; --data-3: #4fc9cf; --data-4: #9aa3b0;
+    --data-1: var(--data-1-dark); --data-2: var(--data-2-dark); --data-3: var(--data-3-dark); --data-4: var(--data-4-dark);
+    --group-1: var(--group-1-dark); --group-2: var(--group-2-dark);
     --shadow-1: none; --shadow-2: none; --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
   }
@@ -179,7 +194,8 @@
   --accent: var(--accent-dark);
   --on-accent: var(--on-accent-dark);
   --second: #e8e8e8;
-  --data-1: #7aa5ff; --data-2: #ffa45c; --data-3: #4fc9cf; --data-4: #9aa3b0;
+  --data-1: var(--data-1-dark); --data-2: var(--data-2-dark); --data-3: var(--data-3-dark); --data-4: var(--data-4-dark);
+  --group-1: var(--group-1-dark); --group-2: var(--group-2-dark);
   --shadow-1: none; --shadow-2: none; --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
 }
@@ -193,7 +209,8 @@
   --positive: #0b7a52; --positive-weak: #e6f5ee; --warning: #8a5a00; --warning-weak: #fdf3dc;
   --critical: #b42318; --critical-weak: #fdeeea; --info: #2a64d4; --info-weak: #eaf1fd;
   --accent: var(--accent-light); --on-accent: var(--on-accent-light); --second: var(--second-base);
-  --data-1: #2563c9; --data-2: #b4530a; --data-3: #0f7f86; --data-4: #6b7380;
+  --data-1: var(--data-1-light); --data-2: var(--data-2-light); --data-3: var(--data-3-light); --data-4: var(--data-4-light);
+  --group-1: var(--group-1-light); --group-2: var(--group-2-light);
   color-scheme: light;
 }
 
@@ -233,6 +250,49 @@
 /* ===== 다이얼: 브랜드 ===== */
 .dc-content[data-personality="brand"], .dc-content [data-personality="brand"] {
   --r-badge: 0; --r-control: 0; --r-card: 0; --r-sheet: 0;  /* CI의 각진 ㄷ을 따라 모서리 0 */
+}
+
+/* ===== 다이얼: 콘텐츠 색 조합 (래퍼에만. 한 프로그램에 한 조합) =====
+   흰 글자 대비: A 5.8, B 6.7, C 8.5. 두 무리 색은 적록 색약 두 유형에서도 구별되게 맞췄다. */
+.dc-content[data-palette="navy"] {        /* B 삼각: 남색 주색, 두 무리 초록과 파랑 */
+  --accent-light: #1b57bb; --accent-dark: #8eb8fe; --on-accent-dark: #0b1628;
+  --group-1-light: #388628; --group-2-light: #275ebd;
+  --group-1-dark:  #84cd76; --group-2-dark:  #8fb8fe;
+  --data-1-light: #1b57bb; --data-2-light: #388628;
+  --data-1-dark:  #8eb8fe; --data-2-dark:  #84cd76;
+}
+.dc-content[data-palette="wine"] {        /* C 와인: 와인은 버튼에만, 그래프는 먹빛 남색과 겨자 */
+  --accent-light: #93202d; --accent-dark: #ff9595; --on-accent-dark: #250e0e;
+  --group-1-light: #3e6084; --group-2-light: #b58202;
+  --group-1-dark:  #96bbe4; --group-2-dark:  #e3ae48;
+  --data-1-light: #3e6084; --data-2-light: #b58202;
+  --data-1-dark:  #96bbe4; --data-2-dark:  #e3ae48;
+}
+
+/* ===== 칠판 모드 (references/board.md) =====
+   교실 전자칠판(65~86인치, 1920 x 1080)에서 맨 뒷자리(약 8m)까지 읽히게 한다.
+   글자 크기를 화면 높이(vh)에 맞추므로 칠판 크기와 화면 배율이 달라도 비율이 같다.
+   1080 높이 기준: 질문 46, 본문 34, 그래프 숫자 30, 가장 작은 글자 28px. 본문 굵기는 한 단계 올린다.
+   서체는 KoddiUD 온고딕을 먼저 찾고, 없으면 Pretendard로 대신한다 (references/fonts.md 4번). */
+.dc-content[data-board="on"] {
+  --font: "KoddiUD OnGothic", "KoddiUD 온고딕", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: var(--font);
+  --fs-caption: max(1.25rem, 2.6vh);     /* 28: 가장 작은 글자 */
+  --fs-small: max(1.25rem, 2.78vh);      /* 30: 그래프 숫자, 축 */
+  --fs-body: max(1.375rem, 3.15vh);      /* 34: 본문, 선택 버튼 */
+  --fs-body-lg: max(1.375rem, 3.15vh);   /* 34 */
+  --fs-title-s: max(1.5rem, 3.7vh);      /* 40 */
+  --fs-title: max(1.75rem, 4.26vh);      /* 46: 질문, 정답 */
+  --fs-title-l: max(2rem, 5.2vh);        /* 56 */
+  --lh-body: 1.45;
+  --fw-regular: 500;
+  --fw-medium: 600;
+  --chart-line: 3px;
+  --row-h: max(3.5rem, 8vh);
+  --btn-h: max(3.25rem, 8.5vh);
+  --btn-h-s: max(2.75rem, 7vh);
+  --header-h: max(3.5rem, 10.4vh);       /* 112 */
+  --page-x: max(2rem, 3vw);
 }
 
 /* ===== 래퍼 기본 ===== */

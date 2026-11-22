@@ -22,15 +22,15 @@
 ```
 [뒤로 또는 화면 이름]                     [아이콘] [아이콘 또는 햄버거]
 ```
-- 높이 `--header-h`(56px), `position: sticky; top: 0`, `z-index: var(--z-sticky)`. 바탕은 `--bg`. 빨강 바탕 머리 띠는 쓰지 않는다.
-- 두클래스 자료에는 로고를 넣지 않는다(`brand.md` 4번). 독립 도구는 왼쪽에 작은 로고를 둘 수 있다.
+- 높이 `--header-h`(56px), `position: sticky; top: 0`, `z-index: var(--z-sticky)`. 바탕은 `--bg`. 빨강이나 주색 바탕 머리 띠는 쓰지 않는다.
+- 두클래스 자료에는 로고를 넣지 않는다(`brand.md` 5번). 독립 도구는 왼쪽에 작은 로고를 둘 수 있다.
 - 오른쪽 아이콘 버튼은 2개까지. 24px 선 아이콘, 누르는 영역 `--touch`, `aria-label` 필수.
 
 ## 3. 아래 탭 막대
 
 - 항목 3~5개. 아이콘(24px 선) 위, 이름(13px) 아래. **이름은 항상 보인다.**
 - `position: sticky; bottom: 0`(fixed 아님), `z-index: var(--z-sticky)`, 높이 `--tabbar-h` + `env(safe-area-inset-bottom)`. 바탕 `--surface`, 위쪽 옅은 선 하나. 그림자, 떠 있는 둥근 막대, 가운데 튀어나온 버튼은 없다.
-- 고른 탭은 `--text-strong` 글자 + 600 굵기, 나머지는 `--text-muted`. **빨강을 쓰지 않는다.** 빨강은 그 화면의 주요 버튼 몫이다.
+- 고른 탭은 `--text-strong` 글자 + 600 굵기, 나머지는 `--text-muted`. **주색을 쓰지 않는다.** 주색은 그 화면의 주요 버튼 몫이다.
 - 고른 탭에 `aria-current="page"`. 이미 고른 탭을 다시 누르면 그 구역 맨 위로 간다.
 - 하단 sticky 버튼(정답 확인하기 등)이 있는 화면에서는 탭 막대를 숨긴다. 둘을 위아래로 쌓지 않는다.
 - 태블릿 가로(1024px 이상)에서는 왼쪽 세로 막대(`--rail-w` 80px)로 옮긴다. 이때 막대도 `position: sticky; top: 0`이다.
