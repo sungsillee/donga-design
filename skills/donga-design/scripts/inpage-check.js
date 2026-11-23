@@ -1,5 +1,5 @@
 // © 2026 양정고등학교 지리교사 김용현 (bgnlkim@gmail.com)
-// 당토 디자인 화면 점검 (브라우저 안에서 실행)
+// 동아 디자인 화면 점검 (브라우저 안에서 실행)
 // check.mjs가 이 파일을 점검용 페이지에 넣는다. 직접 고칠 일은 거의 없다.
 (function () {
   const canvas = document.createElement('canvas');
@@ -70,7 +70,7 @@
   const EMOJI = /\p{Extended_Pictographic}/u;
 
   // doc: 점검할 문서, mode: 'light' | 'dark', width: 화면 폭
-  window.__dangtoCheck = function (doc, mode, width) {
+  window.__dongaCheck = function (doc, mode, width) {
     const win = doc.defaultView;
     const out = [];
     const add = (level, rule, el, msg) => out.push({ level, rule, mode, width, where: el ? label(el) : '', msg });

@@ -2,9 +2,9 @@
 
 # 동아 디자인 (donga-design)
 
-Claude Code나 Codex가 동아출판 자료의 화면을 만들 때 쓰는 프론트엔드 디자인 스킬입니다. [당토 디자인(dangto-design)](https://github.com/yhk1m/dangto-design)의 디자인 규격을 그대로 따르고, 색은 동아출판 CI에서 뽑았습니다.
+Claude Code나 Codex가 동아출판 자료의 화면을 만들 때 쓰는 프론트엔드 디자인 스킬입니다. 색은 동아출판 CI에서 뽑았습니다.
 
-당토 디자인처럼 꾸밈을 더하기보다 덜어내는 쪽입니다. 화면마다 할 일 하나를 분명히 하고, 정보의 순서와 크기로 완성도를 냅니다. 여기에 동아출판 CI 색과 로고, 그리고 동아출판 제작 가이드의 구조와 보안 규칙을 더했습니다.
+꾸밈을 더하기보다 덜어내는 쪽입니다. 화면마다 할 일 하나를 분명히 하고, 정보의 순서와 크기로 완성도를 냅니다. 여기에 동아출판 CI 색과 로고, 그리고 동아출판 제작 가이드의 구조와 보안 규칙을 더했습니다.
 
 ![기후 그래프 읽기 퀴즈 예시: 시작 화면(라이트, 다크), 문제 화면(라이트), 정답 확인(다크)](examples/climate-quiz.png)
 
@@ -71,7 +71,7 @@ Claude Code나 Codex가 동아출판 자료의 화면을 만들 때 쓰는 프�
 - 키보드로 모든 조작, 44px 터치 영역, 그래프에는 표 대안, 200% 확대
 - 학생 개인정보는 모으지도 저장하지도 않음
 
-그 밖에 당토 디자인의 원칙 6개, 화면 패턴, 해요체 문구 규칙, AI 티 나는 습관 목록, 완성 전 점검표가 모두 들어 있습니다.
+그 밖에 디자인 원칙 6개, 화면 패턴, 해요체 문구 규칙, AI 티 나는 습관 목록, 완성 전 점검표가 모두 들어 있습니다.
 
 ## 설치
 
@@ -137,12 +137,12 @@ skills/donga-design/
   references/douclass.md     구조, 보안, 저장, 접근성, 제출 점검
   references/tablet.md       태블릿 세로, 가로 배치와 터치
   references/navigation.md   메뉴 양식 (탭 막대, 햄버거 펼침 메뉴)
-  references/tokens.md       글자, 간격, 모서리, 그림자, 움직임 값 (당토)
-  references/patterns.md     화면 패턴 (당토)
-  references/writing.md      화면 문구 규칙 (당토)
-  references/components.md   TDS, SEED 문서를 보고 부품 짜기 (당토)
-  references/fonts.md        서체 (당토), 칠판 모드 서체와 라이선스
-  references/sources.md      당토 규칙의 근거
+  references/tokens.md       글자, 간격, 모서리, 그림자, 움직임 값
+  references/patterns.md     화면 패턴
+  references/writing.md      화면 문구 규칙
+  references/components.md   TDS, SEED 문서를 보고 부품 짜기
+  references/fonts.md        서체, 칠판 모드 서체와 라이선스
+  references/sources.md      디자인 규칙의 근거
   assets/tokens.css          .dc-content 래퍼용 CSS, 색 조합 3안, 칠판 모드
   assets/fonts/              Pretendard 4종과 라이선스
   assets/logo/               CI SVG(라이트, 다크), 열림 로고 조각, 시간별 그림

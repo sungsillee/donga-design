@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // © 2026 양정고등학교 지리교사 김용현 (bgnlkim@gmail.com)
-// 동아 디자인 화면 점검 (당토 디자인 점검에 .dc-content 래퍼 다크 모드를 더함)
+// 동아 디자인 화면 점검 (.dc-content 래퍼 다크 모드 포함)
 // 쓰는 법: node check.mjs <화면.html> [--widths 390,820,1180] [--json]
 // 하는 일: 헤드리스 Chrome으로 화면을 열어 라이트와 다크, 휴대폰 폭과 데스크톱 폭에서
 //          글자 대비, 12px 미만 글자, 순수 검정, 이모지, 가운데 점과 긴 대시,
@@ -68,7 +68,7 @@ function one(i) {
   f.onload = () => {
     try { if (mode === 'dark') { const d = f.contentDocument; d.documentElement.setAttribute('data-theme', 'dark'); d.querySelectorAll('.dc-content').forEach(n => n.setAttribute('data-theme', 'dark')); } } catch (e) {}
     setTimeout(() => {
-      try { results.push(...window.__dangtoCheck(f.contentDocument, mode, widths[i])); }
+      try { results.push(...window.__dongaCheck(f.contentDocument, mode, widths[i])); }
       catch (e) { results.push({ level: '확인', rule: '점검 실패', mode, width: widths[i], where: '', msg: String(e) }); }
       f.remove(); one(i + 1);
     }, 1500);

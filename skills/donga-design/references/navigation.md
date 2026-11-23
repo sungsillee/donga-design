@@ -1,6 +1,6 @@
 # 메뉴 양식 (탭 막대, 햄버거)
 
-당토 디자인 v1.5.0의 메뉴 규칙(`dangto-design/references/responsive.md` 3절)을 그대로 따르고, 두클래스 규칙(`position: fixed` 금지, `.dc-content` 선택자, `innerHTML` 금지, 바깥 접근 금지)에 맞게 만드는 법만 바꿨다.
+메뉴를 두클래스 규칙(`position: fixed` 금지, `.dc-content` 선택자, `innerHTML` 금지, 바깥 접근 금지)에 맞게 만드는 법이다.
 
 ## 1. 먼저 메뉴가 필요한지 본다
 
