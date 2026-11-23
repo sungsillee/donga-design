@@ -140,9 +140,8 @@ skills/donga-design/
   references/tokens.md       글자, 간격, 모서리, 그림자, 움직임 값
   references/patterns.md     화면 패턴
   references/writing.md      화면 문구 규칙
-  references/components.md   SEED 문서를 보고 부품 짜기
+  references/components.md   부품 짜기
   references/fonts.md        서체, 칠판 모드 서체와 라이선스
-  references/sources.md      디자인 규칙의 근거
   assets/tokens.css          .dc-content 래퍼용 CSS, 색 조합 3안, 칠판 모드
   assets/fonts/              Pretendard 4종과 라이선스
   assets/logo/               CI SVG(라이트, 다크), 열림 로고 조각, 시간별 그림

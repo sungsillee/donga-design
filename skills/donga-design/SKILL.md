@@ -24,7 +24,7 @@ description: 동아출판 CI(빨강, 먹) 로고와 CI에서 뽑은 콘텐츠 �
 3. **밀도 다이얼:** 묻지 않고 화면 종류로 정한다. 학생이 쓰는 화면은 `편안`, 교사, 운영자가 쓰는 관리 화면과 표는 `촘촘`.
 4. **개성 다이얼:** `담백`이 기본. 사용자가 브랜드, 개성, 홍보를 말할 때만 `브랜드`(모서리 0).
 5. **로고를 넣을지:** 독립 도구의 시작 화면, 표지에는 열림 로고를 넣는다. 두클래스에 올리는 자료에는 넣지 않는다(뷰어가 이미 보여 준다). `references/brand.md` 5번.
-6. **부품:** 처음부터 그리지 말고 `references/components.md`를 읽고 SEED 문서의 구조와 동작을 따라 새로 짠다. 두클래스 자료에는 패키지를 설치하지 않는다.
+6. **부품:** 처음부터 그리지 말고 `references/components.md`를 읽고 이 스킬의 패턴과 토큰대로 짠다. 두클래스 자료에는 패키지를 설치하지 않는다.
 7. **칠판 모드:** 교실 전자칠판에 띄우는 자료(교사가 화면에 띄워 함께 보는 활동, 시뮬레이션)에는 칠판 모드 켜고 끄기 버튼을 둔다. `references/board.md`.
 
 그다음 시작 틀을 만든다.
@@ -258,9 +258,8 @@ node "<이 스킬 폴더>/scripts/check.mjs" <index.html>                       
 | `references/tokens.md` | 글자, 간격 같은 값의 뜻 |
 | `references/patterns.md` | 목록, 버튼, 대화상자, 상태 화면, 관리 화면 |
 | `references/writing.md` | 화면 문구, 버튼 라벨, 오류 문구 |
-| `references/components.md` | SEED 문서를 보고 부품을 짤 때 |
+| `references/components.md` | 부품을 짤 때 |
 | `references/fonts.md` | 서체 파일을 넣을 때, 칠판 모드 서체(KoddiUD 온고딕)와 라이선스 |
-| `references/sources.md` | 디자인 규칙의 근거 |
 | `assets/tokens.css` | 새 화면을 시작할 때 `<style>`에 붙이기 |
 | `assets/fonts/` | 제출 폴더 `assets/fonts/`로 복사 |
 | `assets/logo/` | CI SVG(라이트, 다크), 열림 로고 조각, 시간별 그림 |
