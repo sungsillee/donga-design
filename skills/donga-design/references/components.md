@@ -2,7 +2,20 @@
 
 > **동아 디자인에서는:** 두클래스에 올리는 자료는 CSS와 JS가 모두 `index.html` 한 파일 안에 있어야 하고 외부 패키지를 불러오지 않는다. 그래서 TDS, SEED **패키지는 설치하지 않고**, 문서를 보고 구조와 동작만 따라 새로 짠다. 값은 늘 `assets/tokens.css`의 변수로 채우고, 선택자는 `.dc-content .클래스` 형태로 쓴다. 두클래스에 올리지 않는 독립 웹앱(React 등)이라면 아래 표를 그대로 따라도 되지만, 브랜드색은 동아 주색으로 덮어쓴다.
 
-버튼, 바텀시트, 스위치, 입력 칸 같은 부품은 직접 처음부터 그리지 말고, 아래 순서로 공개 디자인 시스템에서 가져온다. 가져온 부품도 이 스킬의 규칙(강조색, 문구, 금지 목록, 점검표)을 따른다.
+**참조 순서:** 1순위는 에듀테크 Design Library에서 옮겨 `tokens.css`에 넣어 둔 부품이다. 거기 없는 부품만 아래 TDS, SEED를 따른다. 어느 쪽이든 두클래스 기준(터치 44px, 대비, 입력 글자 16px)이 우선이다.
+
+| 에듀테크 Design Library에서 옮긴 부품 | 클래스 | 쓰는 법 |
+|---|---|---|
+| Button | `dc-btn` | `patterns.md` "버튼" |
+| Textfield | `dc-field`, `dc-input`, `dc-input-wrap` | `patterns.md` "입력 양식" |
+| Dropdown | `dc-select` (브라우저 기본 select) | `patterns.md` "드롭다운" |
+| Selection controls | `dc-choice` + `dc-check-box`, `dc-radio-box`, `dc-switch-track` | `patterns.md` "입력 양식" |
+| Dialog | `dc-dialog`, `dc-dialog--alert` | `patterns.md` "대화상자" |
+| Tooltip | `dc-tip`, `dc-tooltip` | `patterns.md` "툴팁" |
+| Table | `dc-table`, `dc-table--exam` | `patterns.md` "관리 화면" |
+| Page controls | `dc-pagination`, `dc-page`, `dc-dots` | `patterns.md` "관리 화면" |
+
+아이콘 버튼, 탭, 목록 줄, 태그, 내비게이션, 바텀시트, 토스트처럼 위 표에 없는 부품은 직접 처음부터 그리지 말고, 아래 순서로 공개 디자인 시스템에서 가져온다. 가져온 부품도 이 스킬의 규칙(강조색, 문구, 금지 목록, 점검표)을 따른다.
 
 ## 1. 어느 것을 쓸까
 
@@ -98,8 +111,8 @@ import "@seed-design/css/base.css";
 **자주 쓰는 부품과 이 스킬의 패턴 짝**
 | 이 스킬 패턴 | SEED 부품 |
 |---|---|
-| 버튼 위계 | Action Button (`brandSolid`, `neutralWeak` 등 variant) |
-| 하단 고정 버튼 | Action Button을 화면 아래에 고정 (Safe Area와 함께) |
+| 버튼 위계 | (두클래스 자료는 `tokens.css`의 `.dc-btn`) 독립 웹앱은 Action Button (`brandSolid`, `neutralWeak` 등 variant) |
+| 하단 고정 버튼 | (두클래스 자료는 `.dc-btn--l`) 독립 웹앱은 Action Button을 화면 아래에 고정 (Safe Area와 함께) |
 | 대화상자 | Alert Dialog |
 | 바텀시트 | Bottom Sheet |
 | 토스트, 스낵바 | Snackbar |
