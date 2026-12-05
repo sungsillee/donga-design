@@ -7,8 +7,10 @@
 // 끝 코드: 오류가 하나라도 있으면 1, 없으면 0
 // 한계: 글자 맞추기 점검이라 담당자 보안 검사기(htmlcheck.dongapublishing.com)를 대신하지 못한다.
 
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const target = args.find(a => !a.startsWith('--'));
@@ -28,12 +30,28 @@ if (statSync(target).isDirectory()) html = join(target, 'index.html');
 else if (basename(html).toLowerCase() !== 'index.html') add('확인', '구조', basename(html), 0, '제출 파일 이름은 index.html이어야 해요.');
 if (!existsSync(html)) { add('오류', '구조', basename(target), 0, 'index.html이 없어요. 제출 구조는 douclass-submit 점검을 따라요.'); finish(); }
 
-const src = readFileSync(html, 'utf8');
-const lines = src.split(/\r?\n/);
+const raw = readFileSync(html, 'utf8');
 const file = basename(html);
-const lineOf = idx => src.slice(0, idx).split(/\r?\n/).length;
-
 const blank = s => s.replace(/[^\n]/g, ' ');
+
+// ----- 승인 라이브러리 (references/libraries.md) -----
+// 지문 표시 사이의 글자를 다시 재서 승인 목록과 맞춰 본 뒤, 다른 점검에서는 그 구간을 빈칸으로 둔다
+const APPROVED_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'vendor', 'approved.json');
+const approved = existsSync(APPROVED_PATH) ? JSON.parse(readFileSync(APPROVED_PATH, 'utf8')).libraries : [];
+const libs = [];
+const src = raw.replace(/\/\*! dc-lib ([\w.-]+)@([\w.-]+) sha256:([0-9a-f]{64}) \*\/\n([\s\S]*?)\/\*! \/dc-lib \*\//g, (m, id, ver, h, body, idx) => {
+  libs.push({ id, ver, h, body, idx });
+  return m.slice(0, m.indexOf('\n') + 1) + body.replace(/[^\n]/g, '') + '/*! /dc-lib */'; // 줄 수만 남긴다
+});
+const lines = src.split(/\r?\n/);
+const lineOf = idx => src.slice(0, idx).split(/\r?\n/).length;
+for (const l of libs) {
+  const real = createHash('sha256').update(l.body, 'utf8').digest('hex');
+  const a = approved.find(x => x.id === l.id && x.version === l.ver);
+  if (real !== l.h) add('오류', '라이브러리', file, lineOf(l.idx), `${l.id}@${l.ver}: 지문 표시와 실제 글자가 달라요. 승인 파일을 고쳤거나 일부가 빠졌어요. lib-embed.mjs로 다시 넣어요`);
+  else if (!a) add('오류', '라이브러리', file, lineOf(l.idx), `${l.id}@${l.ver}: 승인 목록에 없는 라이브러리예요 (references/libraries.md)`);
+  else if (a.sha256 !== real) add('오류', '라이브러리', file, lineOf(l.idx), `${l.id}@${l.ver}: 승인 파일과 지문이 달라요`);
+}
 const noHtmlComments = s => s.replace(/<!--[\s\S]*?-->/g, blank);
 // style, script 구간 나누기
 const blocks = (tag) => [...noHtmlComments(src).matchAll(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'gi'))].map(m => ({ body: m[1], at: m.index + m[0].indexOf(m[1]) }));
@@ -58,6 +76,41 @@ scan(page, 0, /\b(?:src|href|action)\s*=\s*["']\s*(?:javascript|data|blob|vbscri
 scan(page, 0, /<(?:a|area)\b[^>]*\starget\s*=\s*["']?_blank/gi, '오류', '이동', '새 창 열기 링크를 쓰지 않아요. 출처는 링크 없이 글자로');
 scan(page, 0, /<a\b(?:[^>"']|"[^"]*"|'[^']*')*?\sdownload(?=[\s=>/])/gi, '오류', '이동', '바로 저장 링크를 두지 않아요. 인쇄 창의 PDF 저장을 안내');
 scan(page, 0, /<form\b[^>]*action\s*=/gi, '오류', '이동', '폼을 다른 주소로 보내지 않아요');
+
+// ----- 통신 차단 울타리 (CSP) -----
+{
+  const meta = page.match(/<meta\b[^>]*http-equiv\s*=\s*["']Content-Security-Policy["'][^>]*>/i);
+  const content = meta ? ((meta[0].match(/\bcontent\s*=\s*"([^"]*)"/i) || meta[0].match(/\bcontent\s*=\s*'([^']*)'/i) || [])[1] || '') : '';
+  const dir = name => (content.match(new RegExp(`(?:^|;)\\s*${name}\\s+([^;]*)`, 'i')) || [])[1]?.trim();
+  const problems = [];
+  if (!meta) problems.push('울타리 줄이 없어요');
+  else {
+    const connect = dir('connect-src') ?? dir('default-src');
+    if (!connect || !/^('none'|'self')$/.test(connect)) problems.push(`connect-src가 'none'이나 'self'가 아니에요 (${connect || '없음'})`);
+    if (/'unsafe-eval'/.test(content)) problems.push("'unsafe-eval'을 쓰지 않아요");
+    if (/(?:https?:|wss?:|\*)/.test(content)) problems.push('외부 주소나 *를 허용하지 않아요');
+    if (!dir('default-src')) problems.push('default-src가 없어요');
+  }
+  if (problems.length) add(libs.length ? '오류' : '확인', '울타리', file, meta ? lineOf(meta.index) : 0,
+    `통신 차단 울타리(CSP): ${problems.join(', ')}. 수업 화면 틀의 <meta http-equiv="Content-Security-Policy"> 줄을 그대로 써요${libs.length ? ' (라이브러리가 있으면 꼭 필요)' : ''}`);
+}
+
+// ----- 동아출판 웹 콘텐츠 기술 요건 -----
+// R1-3 일반 script만 (type="module"은 파일을 더블클릭해 열면 막힌다)
+scan(page, 0, /<script\b[^>]*\btype\s*=\s*["']?module/gi, '오류', '기술 요건', 'type="module"을 쓰지 않아요. 일반 <script>로 (파일을 더블클릭해 열면 막혀요)');
+// R5-6 파일 이름: 영문 소문자, 숫자, -, _ (제출 폴더를 줬을 때)
+if (statSync(target).isDirectory()) {
+  const walk = (dir, rel = '') => {
+    for (const name of readdirSync(dir)) {
+      const abs = join(dir, name), r = rel ? rel + '/' + name : name;
+      if (name.startsWith('.')) continue;
+      const stem = statSync(abs).isDirectory() ? name : name.replace(/\.[a-z0-9]+$/i, '');
+      if (!/^[a-z0-9_-]+(\.[a-z0-9_-]+)*$/.test(stem) || /[A-Z]/.test(name)) add('오류', '기술 요건', r, 0, '파일, 폴더 이름은 영문 소문자, 숫자, -, _만 써요 (한글, 띄어쓰기, 대문자 안 됨)');
+      if (statSync(abs).isDirectory()) walk(abs, r);
+    }
+  };
+  walk(target);
+}
 
 // ----- 문서 첫 줄 -----
 if (!/^﻿?\s*<!doctype html>/i.test(src)) add('오류', '구조', file, 1, '<!doctype html>이 파일 맨 앞에 와야 해요. 앞에 있는 주석은 <head> 안으로 옮겨요');
@@ -86,6 +139,9 @@ for (const { body, at } of styles) {
 // ----- JS -----
 for (const { body, at } of scripts) {
   const js = noJsComments(body);
+  // 승인 표시 없이 들어온 라이브러리
+  if (/[^\n]{3000,}/.test(js)) add('오류', '라이브러리', file, lineOf(at), '아주 긴 한 줄(압축된 코드)이 있어요. 라이브러리는 승인 목록의 파일만 lib-embed.mjs로 넣어요');
+  scan(body, at, /@license\b|\bCopyright\s+(?:\(c\)\s*)?\d{4}/gi, '확인', '라이브러리', '라이선스 표시가 있어요. 외부 라이브러리라면 승인 목록의 파일만 lib-embed.mjs로 넣어요');
   // innerHTML·createContextualFragment 등 HTML 문자열, eval·new Function·문자열 타이머, 외부 통신,
   // Worker·SharedWorker·importScripts·import(), window.open·location 이동, cookie, onclick 같은 이벤트 속성·setAttribute('on…')는
   // douclass-submit 점검이 맡는다. 여기에는 그 점검에 없는 것만 남긴다.
@@ -93,6 +149,8 @@ for (const { body, at } of scripts) {
     [/\blocation\.reload\s*\(|\bhistory\.(push|replace)State\b/g, '페이지 주소를 바꾸거나 새로 고치지 않아요'],
     [/\b(window\.)?(parent|top|opener)\s*\.|\bpostMessage\s*\(/g, '부모 페이지에 접근하지 않아요'],
     [/URL\.createObjectURL\s*\(|\.toDataURL\s*\(|\bdownload\s*=|\.download\s*=/g, '이미지, PDF 바로 저장 기능은 두지 않아요. 인쇄 창의 PDF 저장을 안내'],
+    [/(?<![\w$.])(?:window\.)?(?:alert|confirm|prompt)\s*\(/g, 'alert, confirm, prompt는 두클래스 창에서 뜨지 않아요. 화면 안 문구(dc-feedback)로 안내'],
+    [/\bdocument\.write(?:ln)?\s*\(/g, 'document.write를 쓰지 않아요'],
   ];
   for (const [re, msg] of rules) scan(js, at, re, '오류', 'JS', msg);
   scan(js, at, /\bdocument\.(querySelector(All)?|getElementsBy\w+)\s*\(/g, '확인', 'JS', 'DOM 찾기는 래퍼 요소 안에서 (root.querySelector). getElementById로 래퍼 하나를 잡는 건 괜찮아요');
