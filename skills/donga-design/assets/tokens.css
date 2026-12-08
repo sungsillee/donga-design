@@ -1067,6 +1067,5 @@
 /* 열림 화면이 끝나기 전에는 처음부터 뜨는 대화상자를 보이지 않게 한다 (lesson-shell.html JS가 연다) */
 
 /* 바닥글: 모든 콘텐츠 맨 아래 한 줄(SKILL.md 5번). 문구는 정해진 것만 쓴다 */
-.dc-content .dc-credit { margin: 1rem 0 0; padding: 0.75rem 0 0; border-top: 1px solid var(--line); font-size: var(--fs-small); line-height: 1.5; color: var(--text-muted); }
+.dc-content .dc-credit { margin: 1rem 0 0; padding: 0.75rem 0 0; border-top: 1px solid var(--line); font-size: var(--fs-small); line-height: 1.5; color: var(--text-muted); overflow-wrap: anywhere; }
 .dc-content .dc-credit strong { color: var(--text-strong); font-weight: 700; }
-.dc-content .dc-credit a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }

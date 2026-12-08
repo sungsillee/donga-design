@@ -102,7 +102,8 @@
         // 3. 순수 검정
         if (hex(rgba(cs.color)) === '#000000' && rgba(cs.color)[3] === 1) add('오류', '순수 검정', el, `글자색 #000 "${text.slice(0, 20)}"`);
         // 4. 이모지, 가운데 점, 긴 대시
-        if (EMOJI.test(text)) add('오류', '이모지', el, `"${text.slice(0, 30)}"`);
+        // ©는 저작권 기호라 정해진 바닥글(.dc-credit)에서는 이모지로 보지 않는다
+        if (EMOJI.test(text) && !el.closest('.dc-credit')) add('오류', '이모지', el, `"${text.slice(0, 30)}"`);
         // 정해진 바닥글(.dc-credit)의 가운데 점은 예외
         if (/[·—]/.test(text) && !el.closest('.dc-credit')) add('오류', '가운데 점, 긴 대시', el, `"${text.slice(0, 30)}"`);
         if (/추시/.test(text)) add('확인', '오타', el, `"추시" → "추천"? "${text.slice(0, 30)}"`);

@@ -166,9 +166,9 @@ description: 동아출판 사회과 수업 콘텐츠의 프론트엔드 디자�
 - 플랫폼에 있는 제목, 공유, 수업 도구 버튼을 다시 만들지 않는다. 공식 로고와 저작권 문구는 받은 것만 쓴다.
 - **바닥글:** 모든 콘텐츠의 맨 아래(카드 밖, 래퍼 안)에 아래 한 줄을 그대로 넣는다. 문구를 바꾸거나 줄이거나 다른 출처 문구와 합치지 않는다. 모양은 `tokens.css`의 `.dc-credit`(작은 글씨, 흐린 색, 위쪽 1px 구분선)을 쓴다.
   ```html
-  <p class="dc-credit">© <strong>동아출판(주)</strong> · 두클래스(<a href="https://mh.douclass.com" target="_blank" rel="noopener noreferrer">https://mh.douclass.com</a>)에서 더 많은 자료를 볼 수 있습니다.</p>
+  <p class="dc-credit">© <strong>동아출판(주)</strong> · 두클래스(https://mh.douclass.com)에서 더 많은 자료를 볼 수 있습니다.</p>
   ```
-  화면에 보이는 글은 "© 동아출판(주) · 두클래스(https://mh.douclass.com)에서 더 많은 자료를 볼 수 있습니다."이다. 이 줄의 가운데 점은 정해진 문구라 가운데 점 금지의 예외이고, 점검 스크립트도 `.dc-credit` 안은 건너뛴다.
+  화면에 보이는 글은 "© 동아출판(주) · 두클래스(https://mh.douclass.com)에서 더 많은 자료를 볼 수 있습니다."이다. 주소는 링크(`<a>`)가 아니라 글자로만 쓴다(외부 주소, 새 창 열기 금지 규칙). 이 줄의 가운데 점은 정해진 문구라 가운데 점 금지의 예외이고, 점검 스크립트도 `.dc-credit` 안은 건너뛴다.
 
 ## 6. 모범 예시
 
